@@ -28,3 +28,6 @@ LinearLayout ll_unity = findViewById(R.id.unityViewLayout);
 View mView = mUnityPlayer.getView();
 ll_unity.addView(mView);
 ```
+
+## 没什么用的效果图
+<div align=center><img width="300"  src="https://github.com/gazerhuang/BokunDemo/raw/master/screenshots/unity.png"/></div>
