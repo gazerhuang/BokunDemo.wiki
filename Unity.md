@@ -11,6 +11,23 @@ Unity导出安卓项目，导出时注意包名需与安卓一致
 AS中找到unity-classes.jar，右键Add as Library  
 新建UnityActivity ==继承 UnityPlayerActivity==
 
+manifests配置
+```
+<activity
+    android:name=".UnityActivity"
+    android:theme="@style/AppTheme.NoActionBar"
+    android:process="e.unity3d">
+    <meta-data
+        android:name="android.app.lib_name"
+        android:value="unity" />
+    <meta-data
+        android:name="unityplayer.ForwardNativeEventsToDalvik"
+        android:value="true" />
+</activity>
+<activity android:name="UnityPlayerActivity" />
+```
+
+
 XML
 ```
 <LinearLayout
@@ -27,6 +44,25 @@ java
 LinearLayout ll_unity = findViewById(R.id.unityViewLayout);
 View mView = mUnityPlayer.getView();
 ll_unity.addView(mView);
+
+/*unity关闭方法*/
+@Override
+public void onBackPressed() {
+    new AlertDialog.Builder(this).setTitle("确认退出Unity吗？")
+            .setPositiveButton("确定", new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    finish();
+                }
+            })
+            .setNegativeButton("返回", new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    // nothing
+                }
+            }).show();
+    super.onBackPressed();
+}
 ```
 
 ## 没什么用的截图
@@ -304,3 +340,34 @@ public class AppStatusBar : MonoBehaviour
     }
 }
 ```
+## 解决安卓返回键无效问题
+把以下代码绑在任意Obj上即可。
+
+Back.cs
+
+```
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Back : MonoBehaviour {
+
+	// Use this for initialization
+	void Start () {
+        Screen.fullScreen = false;
+    }
+	
+	// Update is called once per frame
+	void Update () {
+        if (Input.GetKeyUp(KeyCode.Escape))
+        {
+            AndroidJavaClass jc = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
+            AndroidJavaObject jo = jc.GetStatic<AndroidJavaObject>("currentActivity");
+            jo.Call("onBackPressed");
+        }
+    }
+}
+```
+
+## 祖传触控代码
+//TODO
