@@ -11,6 +11,7 @@ Unity导出安卓项目，导出时注意包名需与安卓一致
 AS中找到unity-classes.jar，右键Add as Library  
 新建UnityActivity ==继承 UnityPlayerActivity==
 
+
 manifests配置
 ```
 <activity
@@ -62,6 +63,17 @@ public void onBackPressed() {
                 }
             }).show();
     super.onBackPressed();
+}
+```
+
+坑：
+注意string  
+找不到libmain.so
+```
+defaultConfig {
+    ndk {
+        abiFilters 'armeabi-v7a', 'x86'
+    }
 }
 ```
 
